@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+copy_if_missing() {
+  local source_file="$1"
+  local target_file="$2"
+
+  if [ ! -f "$target_file" ]; then
+    cp "$source_file" "$target_file"
+    echo "Created $(basename "$target_file") from template."
+  fi
+}
+
+copy_if_missing "$ROOT/backend/.env.example" "$ROOT/backend/.env"
+copy_if_missing "$ROOT/frontend/.env.example" "$ROOT/frontend/.env"
+
+"$ROOT/bin/start-db"
+
+cd "$ROOT/backend"
+if ! bundle check >/dev/null 2>&1; then
+  bundle install
+fi
+
+set -a
+source .env
+set +a
+
+bin/rails db:prepare
+bin/rails db:seed
+
+cd "$ROOT/frontend"
+if [ ! -d node_modules ]; then
+  npm ci
+fi
+
+echo
+echo "Setup complete."
+echo "Run ./bin/dev from the project root to start backend and frontend together."

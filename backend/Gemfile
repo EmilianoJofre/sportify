@@ -1,0 +1,27 @@
+source "https://rubygems.org"
+
+ruby "2.7.4"
+
+gem "rails", "~> 7.1.6"
+gem "pg", "~> 1.5", "< 1.6"
+gem "puma", ">= 5.0"
+gem "active_model_serializers", "~> 0.10.14"
+gem "bcrypt", "~> 3.1"
+gem "image_processing", "~> 1.12"
+gem "jwt", "~> 2.8"
+gem "rack-attack", "~> 6.7"
+gem "rack-cors", "~> 2.0"
+gem "ffi", "< 1.17"
+gem "tzinfo-data", platforms: %i[ mswin mswin64 mingw x64_mingw jruby ]
+gem "bootsnap", require: false
+
+group :development, :test do
+  gem "debug", platforms: %i[ mri mswin mswin64 mingw x64_mingw ]
+  gem "faker", "~> 3.4"
+  gem "factory_bot_rails", "~> 6.4"
+  gem "rspec-rails", "~> 7.1"
+end
+
+group :development do
+  gem "listen", "~> 3.9"
+end

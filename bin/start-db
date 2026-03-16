@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "Docker is required to run the project database."
+  exit 1
+fi
+
+cd "$ROOT"
+
+docker compose up -d postgres
+
+echo "Waiting for PostgreSQL on localhost:54329..."
+until docker compose exec -T postgres pg_isready -U postgres -d sportify_development >/dev/null 2>&1; do
+  sleep 1
+done
+
+echo "PostgreSQL is ready."
